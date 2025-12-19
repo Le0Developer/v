@@ -207,24 +207,9 @@ fn (mut vt Vet) vet_fn_documentation(lines []string, line string, lnumber int) {
 	mut line_above := lines[lnumber - 1] or { return }
 	mut tags := []string{}
 	if !line_above.starts_with('//') {
-		mut grab := true
-		for j := lnumber - 1; j >= 0; j-- {
-			prev_line := lines[j]
-			if prev_line.contains('}') { // We've looked back to the above scope, stop here
-				break
-			} else if prev_line.starts_with('@[') {
-				tags << collect_tags(prev_line)
-				continue
-			} else if prev_line.starts_with('//') { // Single-line comment
-				grab = false
-				break
-			}
-		}
-		if grab {
-			clean_line := line.all_before_last('{').trim(' ')
-			vt.warn('Function documentation seems to be missing for "${clean_line}".',
-				lnumber, .doc)
-		}
+		clean_line := line.all_before_last('{').trim(' ')
+		vt.warn('Function documentation seems to be missing for "${clean_line}".',
+			lnumber, .doc)
 	} else {
 		fn_name := ident_fn_name(line)
 		mut grab := true

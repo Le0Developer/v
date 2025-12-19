@@ -1,0 +1,1 @@
+cmd/tools/vvet/tests/documentation_for_fn_newline.vv:3: warning: Function documentation seems to be missing for "pub fn my_function()".
