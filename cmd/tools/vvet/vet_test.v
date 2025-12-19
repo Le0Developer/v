@@ -8,6 +8,8 @@ mut:
 	vflags string
 }
 
+const should_autofix = os.getenv('VAUTOFIX') != ''
+
 fn get_file_options(file string) FileOptions {
 	mut res := FileOptions{}
 	lines := os.read_lines(file) or { [] }
@@ -39,6 +41,7 @@ fn get_tests_in_dir(dir string) []string {
 fn check_path(vexe string, dir string, tests []string) int {
 	mut nb_fail := 0
 	paths := vtest.filter_vtest_only(tests, basepath: dir)
+
 	for path in paths {
 		program := path
 		print(path + ' ')
@@ -47,10 +50,16 @@ fn check_path(vexe string, dir string, tests []string) int {
 		if res.exit_code < 0 {
 			panic(res.output)
 		}
-		mut expected := os.read_file(program.replace('.vv', '') + '.out') or { panic(err) }
+		mut expected := os.read_file(program.replace('.vv', '') + '.out') or { '<invalid>' }
 		expected = clean_line_endings(expected)
 		found := clean_line_endings(res.output)
 		if expected != found {
+			if should_autofix {
+				os.write_file(program.replace('.vv', '') + '.out', found) or { panic(err) }
+				println(term.yellow('UPDATED'))
+				continue
+			}
+
 			println(term.red('FAIL'))
 			println('============')
 			if diff_ := diff.compare_text(expected, found) {
