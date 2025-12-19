@@ -1,0 +1,1 @@
+cmd/tools/vvet/tests/documentation_for_fn_stop.vv:5: warning: A function name is missing from the documentation of "pub fn my_function()".

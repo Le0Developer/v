@@ -1,0 +1,4 @@
+// my_function is hereby documented
+// this comment has a }
+// this is a comment
+pub fn my_function() {}

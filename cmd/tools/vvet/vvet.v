@@ -232,15 +232,13 @@ fn (mut vt Vet) vet_fn_documentation(lines []string, line string, lnumber int) {
 						lnumber, .doc)
 					break
 				}
-
-				continue
-			}
-
-			if prev_line.contains('}') { // We've looked back to the above scope, stop here
+			} else if prev_line.contains('}') { // We've looked back to the above scope, stop here
 				break
 			} else if prev_line.starts_with('@[') {
 				tags << collect_tags(prev_line)
 				continue
+			} else if prev_line.trim_space() == '' { // Abort on non-empty
+				break
 			}
 		}
 		if grab {

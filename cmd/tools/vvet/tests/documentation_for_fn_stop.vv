@@ -1,0 +1,5 @@
+// my_function should not be getting this comment
+const a = 'test'
+
+// this is a comment
+pub fn my_function() {}
